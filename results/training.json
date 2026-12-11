@@ -1,0 +1,477 @@
+{
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.9",
+    "pytorch": "2.8.0+cu128",
+    "cuda_build": "12.8",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "cpu_threads": 20,
+    "float32_matmul_precision": "high"
+  },
+  "dataset": {
+    "source": "https://raw.githubusercontent.com/karpathy/char-rnn/370cbcd448eb7daf32f21a6be560b70e0b33c4e3/data/tinyshakespeare/input.txt",
+    "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "split_characters": {
+      "train": 1003854,
+      "validation": 55770,
+      "test": 55770
+    },
+    "unknown_counts": {
+      "validation": 0,
+      "test": 0
+    }
+  },
+  "model": {
+    "vocab_size": 66,
+    "context": 128,
+    "width": 128,
+    "heads": 4,
+    "layers": 3,
+    "chunk_size": 32
+  },
+  "training": {
+    "steps": 1500,
+    "batch_size": 32,
+    "eval_every": 250,
+    "learning_rate": 0.001,
+    "warmup_steps": 100
+  },
+  "methods": [
+    "softmax",
+    "linear"
+  ],
+  "seeds": [
+    17,
+    29,
+    47
+  ],
+  "runs": [
+    {
+      "method": "softmax",
+      "seed": 17,
+      "parameters": 619904,
+      "training_tokens": 6144000,
+      "training_seconds": 13.51200859999517,
+      "history": [
+        {
+          "step": 0,
+          "elapsed_training_seconds": 0.0,
+          "targets": 55680,
+          "cross_entropy_nats": 4.227768330190374,
+          "bits_per_character": 6.099380403993067,
+          "accuracy": 0.016002155172413792
+        },
+        {
+          "step": 250,
+          "elapsed_training_seconds": 2.1710816999984672,
+          "targets": 55680,
+          "cross_entropy_nats": 2.355786974676724,
+          "bits_per_character": 3.3986821857569236,
+          "accuracy": 0.30896192528735633
+        },
+        {
+          "step": 500,
+          "elapsed_training_seconds": 4.453573200000392,
+          "targets": 55680,
+          "cross_entropy_nats": 2.1227766365840517,
+          "bits_per_character": 3.0625193265147646,
+          "accuracy": 0.3736170977011494
+        },
+        {
+          "step": 750,
+          "elapsed_training_seconds": 6.676135899993824,
+          "targets": 55680,
+          "cross_entropy_nats": 1.9657664331896552,
+          "bits_per_character": 2.8360014847087016,
+          "accuracy": 0.41357758620689655
+        },
+        {
+          "step": 1000,
+          "elapsed_training_seconds": 8.859231599999475,
+          "targets": 55680,
+          "cross_entropy_nats": 1.8675316821569683,
+          "bits_per_character": 2.694278696550882,
+          "accuracy": 0.4430675287356322
+        },
+        {
+          "step": 1250,
+          "elapsed_training_seconds": 11.176483699993696,
+          "targets": 55680,
+          "cross_entropy_nats": 1.8035606647359914,
+          "bits_per_character": 2.601988026957017,
+          "accuracy": 0.46145833333333336
+        },
+        {
+          "step": 1500,
+          "elapsed_training_seconds": 13.51200859999517,
+          "targets": 55680,
+          "cross_entropy_nats": 1.7724217908135775,
+          "bits_per_character": 2.557064127970284,
+          "accuracy": 0.4718031609195402
+        }
+      ],
+      "test": {
+        "targets": 55680,
+        "cross_entropy_nats": 1.8155558268229166,
+        "bits_per_character": 2.6192933878144835,
+        "accuracy": 0.4580100574712644
+      }
+    },
+    {
+      "method": "linear",
+      "seed": 17,
+      "parameters": 619904,
+      "training_tokens": 6144000,
+      "training_seconds": 22.634174599996186,
+      "history": [
+        {
+          "step": 0,
+          "elapsed_training_seconds": 0.0,
+          "targets": 55680,
+          "cross_entropy_nats": 4.2284053407866375,
+          "bits_per_character": 6.100299416021289,
+          "accuracy": 0.015804597701149427
+        },
+        {
+          "step": 250,
+          "elapsed_training_seconds": 4.830104500004381,
+          "targets": 55680,
+          "cross_entropy_nats": 2.3652848868534484,
+          "bits_per_character": 3.412384776553083,
+          "accuracy": 0.30423850574712646
+        },
+        {
+          "step": 500,
+          "elapsed_training_seconds": 8.805601900006877,
+          "targets": 55680,
+          "cross_entropy_nats": 2.194177526715158,
+          "bits_per_character": 3.1655290366219697,
+          "accuracy": 0.35267600574712643
+        },
+        {
+          "step": 750,
+          "elapsed_training_seconds": 11.950886200000241,
+          "targets": 55680,
+          "cross_entropy_nats": 2.049012914197198,
+          "bits_per_character": 2.956100770029741,
+          "accuracy": 0.3905172413793103
+        },
+        {
+          "step": 1000,
+          "elapsed_training_seconds": 15.551932399997895,
+          "targets": 55680,
+          "cross_entropy_nats": 1.9580396630298131,
+          "bits_per_character": 2.8248541117170083,
+          "accuracy": 0.41769037356321836
+        },
+        {
+          "step": 1250,
+          "elapsed_training_seconds": 18.968886899994686,
+          "targets": 55680,
+          "cross_entropy_nats": 1.897266466864224,
+          "bits_per_character": 2.7371769229899408,
+          "accuracy": 0.43617097701149427
+        },
+        {
+          "step": 1500,
+          "elapsed_training_seconds": 22.634174599996186,
+          "targets": 55680,
+          "cross_entropy_nats": 1.8682750482668822,
+          "bits_per_character": 2.6953511471512197,
+          "accuracy": 0.44493534482758623
+        }
+      ],
+      "test": {
+        "targets": 55680,
+        "cross_entropy_nats": 1.914666537580819,
+        "bits_per_character": 2.76227991872389,
+        "accuracy": 0.4357758620689655
+      }
+    },
+    {
+      "method": "softmax",
+      "seed": 29,
+      "parameters": 619904,
+      "training_tokens": 6144000,
+      "training_seconds": 11.025561200010998,
+      "history": [
+        {
+          "step": 0,
+          "elapsed_training_seconds": 0.0,
+          "targets": 55680,
+          "cross_entropy_nats": 4.230364920079023,
+          "bits_per_character": 6.103126491348643,
+          "accuracy": 0.013200431034482759
+        },
+        {
+          "step": 250,
+          "elapsed_training_seconds": 1.9674482999980683,
+          "targets": 55680,
+          "cross_entropy_nats": 2.330756527253951,
+          "bits_per_character": 3.3625708833888575,
+          "accuracy": 0.3145294540229885
+        },
+        {
+          "step": 500,
+          "elapsed_training_seconds": 3.729952499998035,
+          "targets": 55680,
+          "cross_entropy_nats": 2.1296337610003593,
+          "bits_per_character": 3.0724120659049303,
+          "accuracy": 0.37180316091954024
+        },
+        {
+          "step": 750,
+          "elapsed_training_seconds": 5.514135799996438,
+          "targets": 55680,
+          "cross_entropy_nats": 1.9764328529094828,
+          "bits_per_character": 2.851389875542537,
+          "accuracy": 0.41487068965517243
+        },
+        {
+          "step": 1000,
+          "elapsed_training_seconds": 7.27373770000122,
+          "targets": 55680,
+          "cross_entropy_nats": 1.861456649604885,
+          "bits_per_character": 2.6855142772147524,
+          "accuracy": 0.44473778735632186
+        },
+        {
+          "step": 1250,
+          "elapsed_training_seconds": 9.077214400007506,
+          "targets": 55680,
+          "cross_entropy_nats": 1.8062097308279454,
+          "bits_per_character": 2.6058098214708663,
+          "accuracy": 0.4583333333333333
+        },
+        {
+          "step": 1500,
+          "elapsed_training_seconds": 11.025561200010998,
+          "targets": 55680,
+          "cross_entropy_nats": 1.7746375774515086,
+          "bits_per_character": 2.560260832364495,
+          "accuracy": 0.4677622126436782
+        }
+      ],
+      "test": {
+        "targets": 55680,
+        "cross_entropy_nats": 1.8386765052532328,
+        "bits_per_character": 2.652649475927889,
+        "accuracy": 0.4526580459770115
+      }
+    },
+    {
+      "method": "linear",
+      "seed": 29,
+      "parameters": 619904,
+      "training_tokens": 6144000,
+      "training_seconds": 27.199402700003702,
+      "history": [
+        {
+          "step": 0,
+          "elapsed_training_seconds": 0.0,
+          "targets": 55680,
+          "cross_entropy_nats": 4.230694088990661,
+          "bits_per_character": 6.103601381705078,
+          "accuracy": 0.013397988505747126
+        },
+        {
+          "step": 250,
+          "elapsed_training_seconds": 3.8397280999997747,
+          "targets": 55680,
+          "cross_entropy_nats": 2.3732211408943966,
+          "bits_per_character": 3.423834370901194,
+          "accuracy": 0.30064655172413796
+        },
+        {
+          "step": 500,
+          "elapsed_training_seconds": 7.627018699997279,
+          "targets": 55680,
+          "cross_entropy_nats": 2.17698834298671,
+          "bits_per_character": 3.140730286500008,
+          "accuracy": 0.3554597701149425
+        },
+        {
+          "step": 750,
+          "elapsed_training_seconds": 11.90322279999964,
+          "targets": 55680,
+          "cross_entropy_nats": 2.03620465158046,
+          "bits_per_character": 2.9376223530701693,
+          "accuracy": 0.39664152298850575
+        },
+        {
+          "step": 1000,
+          "elapsed_training_seconds": 16.855572200001916,
+          "targets": 55680,
+          "cross_entropy_nats": 1.9335849104256466,
+          "bits_per_character": 2.789573361408811,
+          "accuracy": 0.4258979885057471
+        },
+        {
+          "step": 1250,
+          "elapsed_training_seconds": 22.219558199998573,
+          "targets": 55680,
+          "cross_entropy_nats": 1.8747329887302442,
+          "bits_per_character": 2.704667985832068,
+          "accuracy": 0.440319683908046
+        },
+        {
+          "step": 1500,
+          "elapsed_training_seconds": 27.199402700003702,
+          "targets": 55680,
+          "cross_entropy_nats": 1.8494362315912356,
+          "bits_per_character": 2.668172479757048,
+          "accuracy": 0.4485632183908046
+        }
+      ],
+      "test": {
+        "targets": 55680,
+        "cross_entropy_nats": 1.901165280396911,
+        "bits_per_character": 2.7428017219388994,
+        "accuracy": 0.4335847701149425
+      }
+    },
+    {
+      "method": "softmax",
+      "seed": 47,
+      "parameters": 619904,
+      "training_tokens": 6144000,
+      "training_seconds": 16.868485299994063,
+      "history": [
+        {
+          "step": 0,
+          "elapsed_training_seconds": 0.0,
+          "targets": 55680,
+          "cross_entropy_nats": 4.170620341684627,
+          "bits_per_character": 6.0169332843790455,
+          "accuracy": 0.021641522988505746
+        },
+        {
+          "step": 250,
+          "elapsed_training_seconds": 2.7814557000019704,
+          "targets": 55680,
+          "cross_entropy_nats": 2.369621890714799,
+          "bits_per_character": 3.4186417505161697,
+          "accuracy": 0.3016522988505747
+        },
+        {
+          "step": 500,
+          "elapsed_training_seconds": 5.490735699997458,
+          "targets": 55680,
+          "cross_entropy_nats": 2.1316741592582615,
+          "bits_per_character": 3.0753557383530445,
+          "accuracy": 0.37067169540229883
+        },
+        {
+          "step": 750,
+          "elapsed_training_seconds": 8.11418849999609,
+          "targets": 55680,
+          "cross_entropy_nats": 1.953338973823635,
+          "bits_per_character": 2.818072450710495,
+          "accuracy": 0.4206537356321839
+        },
+        {
+          "step": 1000,
+          "elapsed_training_seconds": 10.681715699996857,
+          "targets": 55680,
+          "cross_entropy_nats": 1.8707304855872844,
+          "bits_per_character": 2.6988935943965777,
+          "accuracy": 0.4424748563218391
+        },
+        {
+          "step": 1250,
+          "elapsed_training_seconds": 13.748991899999965,
+          "targets": 55680,
+          "cross_entropy_nats": 1.8044843301005746,
+          "bits_per_character": 2.6033205943979425,
+          "accuracy": 0.4631824712643678
+        },
+        {
+          "step": 1500,
+          "elapsed_training_seconds": 16.868485299994063,
+          "targets": 55680,
+          "cross_entropy_nats": 1.7733176746587644,
+          "bits_per_character": 2.558356615150948,
+          "accuracy": 0.46927083333333336
+        }
+      ],
+      "test": {
+        "targets": 55680,
+        "cross_entropy_nats": 1.8434483319863506,
+        "bits_per_character": 2.6595337666917396,
+        "accuracy": 0.45517241379310347
+      }
+    },
+    {
+      "method": "linear",
+      "seed": 47,
+      "parameters": 619904,
+      "training_tokens": 6144000,
+      "training_seconds": 32.622751000009885,
+      "history": [
+        {
+          "step": 0,
+          "elapsed_training_seconds": 0.0,
+          "targets": 55680,
+          "cross_entropy_nats": 4.170767387302442,
+          "bits_per_character": 6.017145426362652,
+          "accuracy": 0.021677442528735633
+        },
+        {
+          "step": 250,
+          "elapsed_training_seconds": 5.984727399998519,
+          "targets": 55680,
+          "cross_entropy_nats": 2.379351876795977,
+          "bits_per_character": 3.432679153183404,
+          "accuracy": 0.29892241379310347
+        },
+        {
+          "step": 500,
+          "elapsed_training_seconds": 13.694668100004492,
+          "targets": 55680,
+          "cross_entropy_nats": 2.184808981007543,
+          "bits_per_character": 3.152013082189252,
+          "accuracy": 0.3569683908045977
+        },
+        {
+          "step": 750,
+          "elapsed_training_seconds": 19.468421400008083,
+          "targets": 55680,
+          "cross_entropy_nats": 2.026842700475934,
+          "bits_per_character": 2.9241159126386247,
+          "accuracy": 0.39489942528735633
+        },
+        {
+          "step": 1000,
+          "elapsed_training_seconds": 24.418591900008323,
+          "targets": 55680,
+          "cross_entropy_nats": 1.9408177869073275,
+          "bits_per_character": 2.8000081964402943,
+          "accuracy": 0.42268318965517243
+        },
+        {
+          "step": 1250,
+          "elapsed_training_seconds": 28.643339600006584,
+          "targets": 55680,
+          "cross_entropy_nats": 1.8773880881824712,
+          "bits_per_character": 2.708498484644863,
+          "accuracy": 0.4404094827586207
+        },
+        {
+          "step": 1500,
+          "elapsed_training_seconds": 32.622751000009885,
+          "targets": 55680,
+          "cross_entropy_nats": 1.8536295572916666,
+          "bits_per_character": 2.6742221699498923,
+          "accuracy": 0.4486889367816092
+        }
+      ],
+      "test": {
+        "targets": 55680,
+        "cross_entropy_nats": 1.8968338889637213,
+        "bits_per_character": 2.7365528449980876,
+        "accuracy": 0.43613505747126435
+      }
+    }
+  ]
+}
