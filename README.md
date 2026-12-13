@@ -15,7 +15,7 @@
 
 ## 方法
 
-对每个头，令 $q_t,k_t\in\mathbb R^d$，$v_t\in\mathbb R^{d_v}$，特征映射 $\phi(x)=\operatorname{ELU}(x)+1$。论文式 (7)–(12) 和 (18)–(19) 给出以下递推，从零状态开始。
+对每个头，令 $q_t,k_t\in\mathbb{R}^d$， $v_t\in\mathbb{R}^{d_v}$，特征映射 $\phi(x)=\mathrm{ELU}(x)+1$。论文式 (7)–(12) 和 (18)–(19) 给出以下递推，从零状态开始。
 
 $$
 \begin{aligned}
